@@ -2,20 +2,18 @@
   {
     "date": "2026-11-28",
     "weather": {
-      "now": 22.4,
-      "high": 26.1,
-      "low": 17.3
+      "now": 21.6,
+      "high": 23.9,
+      "low": 16.4
     },
     "rates": {
-      "dollar": 3.7241,
-      "euro": 4.0125
+      "dollar": 3.3094,
+      "euro": 3.6261
     },
     "uv_release": {
-      "version": "0.9.21",
-      "date": "2026-11-27"
+      "version": "0.13.10",
+      "date": "2026-11-24"
     },
-    "summary": "Clear skies and mild temperatures are expected through the day. Exchange rates held steady while uv published a new release.",
-    "tip": "Take a light jacket for the cooler evening hours.",
     "failed_parts": []
   },
   {
