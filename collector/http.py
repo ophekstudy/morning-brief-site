@@ -13,8 +13,15 @@ RETRY_WAITS_SECONDS = [1, 2, 4]
 RETRY_STATUS_CODES = {429, 500, 502, 503, 504}
 
 
-def get_json(url: str, *, params: dict[str, Any] | None = None, headers: dict[str, str] | None = None) -> Any:
-    """GET a URL and return decoded JSON.
+def _request_json(
+    method: str,
+    url: str,
+    *,
+    params: dict[str, Any] | None = None,
+    headers: dict[str, str] | None = None,
+    json_body: dict[str, Any] | None = None,
+) -> Any:
+    """Send an HTTP request and return decoded JSON.
 
     Uses a 10-second timeout, raises for HTTP error statuses, and retries up to
     3 tries total with waits of 1, 2, and 4 seconds after timeouts, connection
@@ -25,7 +32,14 @@ def get_json(url: str, *, params: dict[str, Any] | None = None, headers: dict[st
 
     for attempt in range(MAX_TRIES):
         try:
-            response = requests.get(url, params=params, headers=headers, timeout=TIMEOUT_SECONDS)
+            response = requests.request(
+                method,
+                url,
+                params=params,
+                headers=headers,
+                json=json_body,
+                timeout=TIMEOUT_SECONDS,
+            )
             if response.status_code in RETRY_STATUS_CODES:
                 response.raise_for_status()
             response.raise_for_status()
@@ -45,3 +59,21 @@ def get_json(url: str, *, params: dict[str, Any] | None = None, headers: dict[st
     if last_error is not None:
         raise last_error
     raise RuntimeError("HTTP request failed without an exception")
+
+
+def get_json(url: str, *, params: dict[str, Any] | None = None, headers: dict[str, str] | None = None) -> Any:
+    """GET a URL and return decoded JSON."""
+
+    return _request_json("GET", url, params=params, headers=headers)
+
+
+def post_json(
+    url: str,
+    *,
+    params: dict[str, Any] | None = None,
+    headers: dict[str, str] | None = None,
+    json_body: dict[str, Any] | None = None,
+) -> Any:
+    """POST JSON to a URL and return decoded JSON."""
+
+    return _request_json("POST", url, params=params, headers=headers, json_body=json_body)
