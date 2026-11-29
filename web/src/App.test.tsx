@@ -74,4 +74,32 @@ describe("App", () => {
     expect(screen.getByText("סיכום בדיקה.")).toBeInTheDocument();
     expect(screen.getByText("טיפ בדיקה.")).toBeInTheDocument();
   });
+
+  it("names the compared date when the previous brief is not from the day before", () => {
+    const newest: Brief = {
+      date: "2026-11-29",
+      weather: { now: 20, high: 24, low: 15 },
+      rates: { dollar: 3.5, euro: 4.0 },
+      uv_release: { version: "0.9.21", date: "2026-11-28" },
+      failed_parts: [],
+    };
+    const threeDaysEarlier: Brief = {
+      date: "2026-11-26",
+      weather: { now: 19, high: 23, low: 14 },
+      rates: { dollar: 3.4, euro: 3.9 },
+      uv_release: { version: "0.9.20", date: "2026-11-25" },
+      failed_parts: [],
+    };
+
+    mockUseBriefs.mockReturnValue({
+      briefs: [newest, threeDaysEarlier],
+      loading: false,
+      error: null,
+    });
+
+    render(<App />);
+
+    expect(screen.queryByText(/מאתמול/)).not.toBeInTheDocument();
+    expect(screen.getAllByText(/\+0\.1000 מ-26 בנובמבר/)).toHaveLength(2);
+  });
 });

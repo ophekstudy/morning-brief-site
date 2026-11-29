@@ -51,6 +51,15 @@ function formatShortDate(date: string): string {
   }).format(parsed);
 }
 
+function formatComparisonDate(date: string): string {
+  const parsed = new Date(`${date}T00:00:00`);
+  if (Number.isNaN(parsed.getTime())) return date;
+  return new Intl.DateTimeFormat("he-IL", {
+    day: "numeric",
+    month: "long",
+  }).format(parsed);
+}
+
 function formatNumber(value: number | null, digits = 2): string {
   if (value === null) return "—";
   return new Intl.NumberFormat("he-IL", {
@@ -72,19 +81,28 @@ type RateChange = {
   tone: "up" | "down" | "flat" | "none";
 };
 
-function getRateChange(current: number | null, previous: number | null): RateChange {
+function getRateChange(
+  current: number | null,
+  previous: number | null,
+  currentDate: string,
+  previousDate?: string,
+): RateChange {
   if (current === null || previous === null) {
     return { delta: null, label: "אין נתון להשוואה", tone: "none" };
   }
+  const comparisonLabel =
+    previousDate && daysSince(previousDate, currentDate) !== 1
+      ? `מ-${formatComparisonDate(previousDate)}`
+      : "מאתמול";
   const delta = current - previous;
   if (Math.abs(delta) < 0.00005) {
-    return { delta: 0, label: "ללא שינוי מאתמול", tone: "flat" };
+    return { delta: 0, label: `ללא שינוי ${comparisonLabel}`, tone: "flat" };
   }
   const sign = delta > 0 ? "+" : "";
   const label = `${sign}${new Intl.NumberFormat("he-IL", {
     minimumFractionDigits: 4,
     maximumFractionDigits: 4,
-  }).format(delta)} מאתמול`;
+  }).format(delta)} ${comparisonLabel}`;
   return { delta, label, tone: delta > 0 ? "up" : "down" };
 }
 
@@ -134,8 +152,18 @@ function TodayBrief({
   isStale: boolean;
   today: string;
 }) {
-  const dollarChange = getRateChange(brief.rates.dollar, previous?.rates.dollar ?? null);
-  const euroChange = getRateChange(brief.rates.euro, previous?.rates.euro ?? null);
+  const dollarChange = getRateChange(
+    brief.rates.dollar,
+    previous?.rates.dollar ?? null,
+    brief.date,
+    previous?.date,
+  );
+  const euroChange = getRateChange(
+    brief.rates.euro,
+    previous?.rates.euro ?? null,
+    brief.date,
+    previous?.date,
+  );
   const weatherFailed = isPartFailed(brief, "weather");
   const ratesFailed = isPartFailed(brief, "rates");
   const uvFailed = isPartFailed(brief, "uv_release");
