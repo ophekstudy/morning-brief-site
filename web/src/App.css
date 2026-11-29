@@ -166,6 +166,21 @@
   color: #57534e;
 }
 
+.source-failure {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff1f2;
+  color: #9f1239;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  border: 1px solid rgba(190, 24, 93, 0.14);
+}
+
+.brief-kicker-stale {
+  color: #b45309;
+}
+
 .uv-card {
   padding: 18px;
 }
@@ -207,17 +222,67 @@
   white-space: pre-line;
 }
 
+.history {
+  margin-top: 20px;
+  padding: 20px 24px;
+  background: rgba(255, 252, 247, 0.94);
+  border: 1px solid rgba(120, 113, 108, 0.16);
+  border-radius: 24px;
+  box-shadow: 0 20px 45px rgba(60, 42, 24, 0.08);
+  backdrop-filter: blur(6px);
+}
+
+.history-title {
+  font-size: 1.1rem;
+  color: #292524;
+  margin-bottom: 12px;
+}
+
+.history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(120, 113, 108, 0.12);
+  font-size: 0.98rem;
+  color: #44403c;
+}
+
+.history-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.history-date {
+  min-width: 0;
+}
+
+.history-failed {
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  color: #9f1239;
+}
+
 @media (max-width: 640px) {
   .page {
     padding: 16px 12px 28px;
   }
 
   .brief-card,
-  .status-card {
+  .status-card,
+  .history {
     border-radius: 20px;
   }
 
-  .brief-card {
+  .brief-card,
+  .history {
     padding: 18px;
   }
 
