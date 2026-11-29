@@ -1,0 +1,248 @@
+.page {
+  position: relative;
+  min-height: 100vh;
+  padding: 24px 16px 40px;
+  overflow: hidden;
+}
+
+.page-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at top right, rgba(217, 119, 6, 0.16), transparent 28%),
+    radial-gradient(circle at top left, rgba(15, 118, 110, 0.14), transparent 32%),
+    linear-gradient(180deg, #fbf7f0 0%, #f4efe6 100%);
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  width: min(100%, 760px);
+  margin: 0 auto;
+}
+
+.status-card,
+.brief-card {
+  background: rgba(255, 252, 247, 0.94);
+  border: 1px solid rgba(120, 113, 108, 0.16);
+  border-radius: 24px;
+  box-shadow: 0 20px 45px rgba(60, 42, 24, 0.08);
+  backdrop-filter: blur(6px);
+}
+
+.status-card {
+  padding: 24px;
+  font-size: 1.05rem;
+  text-align: center;
+}
+
+.status-error {
+  color: #9f1239;
+  background: rgba(255, 241, 242, 0.95);
+  border-color: rgba(190, 24, 93, 0.18);
+}
+
+.brief-card {
+  padding: 24px;
+}
+
+.brief-header {
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(120, 113, 108, 0.14);
+  margin-bottom: 20px;
+}
+
+.brief-kicker {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #9a3412;
+  margin-bottom: 8px;
+}
+
+.brief-header h1 {
+  font-size: clamp(2rem, 7vw, 3.2rem);
+  line-height: 1.1;
+  color: #1c1917;
+  margin-bottom: 10px;
+}
+
+.brief-date {
+  font-size: 1rem;
+  color: #57534e;
+}
+
+.section {
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(120, 113, 108, 0.12);
+}
+
+.section:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.section-head {
+  margin-bottom: 14px;
+}
+
+.section-head h2 {
+  font-size: 1.15rem;
+  color: #292524;
+}
+
+.weather-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.weather-item,
+.metric-card,
+.uv-card,
+.note {
+  background: #fffdf9;
+  border: 1px solid rgba(120, 113, 108, 0.12);
+  border-radius: 18px;
+}
+
+.weather-item {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.weather-label,
+.metric-title,
+.note-label {
+  font-size: 0.92rem;
+  color: #57534e;
+}
+
+.weather-value {
+  font-size: clamp(1.3rem, 5vw, 1.8rem);
+  font-weight: 700;
+  color: #1c1917;
+}
+
+.rates-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.metric-card {
+  padding: 18px;
+  min-width: 0;
+}
+
+.metric-value {
+  font-size: clamp(1.5rem, 5.5vw, 2rem);
+  font-weight: 700;
+  color: #1c1917;
+  margin: 6px 0 8px;
+  direction: ltr;
+  text-align: right;
+  unicode-bidi: embed;
+}
+
+.metric-change {
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.metric-change-up {
+  color: #166534;
+}
+
+.metric-change-down {
+  color: #b91c1c;
+}
+
+.metric-change-flat,
+.metric-change-none {
+  color: #57534e;
+}
+
+.uv-card {
+  padding: 18px;
+}
+
+.uv-version {
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  font-weight: 700;
+  color: #0f766e;
+  direction: ltr;
+  text-align: right;
+  unicode-bidi: embed;
+  margin-bottom: 6px;
+}
+
+.uv-date {
+  color: #44403c;
+  font-size: 0.98rem;
+}
+
+.notes {
+  display: grid;
+  gap: 12px;
+}
+
+.note {
+  padding: 18px;
+}
+
+.note-label {
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: #7c2d12;
+}
+
+.note p {
+  color: #292524;
+  font-size: 1rem;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 16px 12px 28px;
+  }
+
+  .brief-card,
+  .status-card {
+    border-radius: 20px;
+  }
+
+  .brief-card {
+    padding: 18px;
+  }
+
+  .weather-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rates-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .weather-item,
+  .metric-card,
+  .uv-card,
+  .note {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
