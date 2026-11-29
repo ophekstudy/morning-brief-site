@@ -8,7 +8,7 @@
     "preview": "vite preview",
     "generate:brief": "node scripts/generate-brief-types.mjs",
     "check:briefs": "node scripts/check-briefs.mjs",
-    "test": "tsc --noEmit -p tsconfig.app.json"
+    "test": "vitest run"
   },
   "dependencies": {
     "ajv": "^8.17.1",
@@ -18,10 +18,15 @@
     "react-dom": "^19.1.0"
   },
   "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@types/node": "^22.15.30",
     "@types/react": "^19.1.4",
     "@types/react-dom": "^19.1.5",
     "@vitejs/plugin-react": "^4.5.2",
+    "jsdom": "^26.1.0",
     "typescript": "~5.8.3",
-    "vite": "^6.3.5"
+    "vite": "^6.3.5",
+    "vitest": "^3.2.4"
   }
 }

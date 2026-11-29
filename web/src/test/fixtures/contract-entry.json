@@ -1,0 +1,21 @@
+[
+  {
+    "date": "2026-11-29",
+    "weather": {
+      "now": 22.5,
+      "high": 28.0,
+      "low": 18.5
+    },
+    "rates": {
+      "dollar": 3.5,
+      "euro": 3.8
+    },
+    "uv_release": {
+      "version": "0.1.0",
+      "date": "2026-11-29"
+    },
+    "failed_parts": [],
+    "summary": "סיכום בדיקה.",
+    "tip": "טיפ בדיקה."
+  }
+]
