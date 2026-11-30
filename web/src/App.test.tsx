@@ -53,6 +53,11 @@ describe("App", () => {
     const staleLine = screen.getByText("עודכן לאחרונה לפני יומיים");
     expect(staleLine).toBeInTheDocument();
     expect(staleLine).toHaveClass("brief-kicker-stale");
+
+    // Temperatures show Celsius unit
+    expect(screen.getByText("21.8°C")).toBeInTheDocument();
+    expect(screen.getByText("25°C")).toBeInTheDocument();
+    expect(screen.getByText("16.9°C")).toBeInTheDocument();
   });
 
   it("renders the shared contract fixture written by the collector", () => {
