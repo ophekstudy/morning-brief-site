@@ -46,6 +46,11 @@ describe("App", () => {
     expect(screen.getByRole("article", { name: "התדריך האחרון" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "תדריך הבוקר" })).toBeInTheDocument();
 
+    // Temperatures include unit
+    expect(screen.getByText("21.8°C")).toBeInTheDocument();
+    expect(screen.getByText("25°C")).toBeInTheDocument();
+    expect(screen.getByText("16.9°C")).toBeInTheDocument();
+
     // Failed source
     expect(screen.getByText("מקור שערי המטבע נכשל היום.")).toBeInTheDocument();
 
@@ -71,6 +76,9 @@ describe("App", () => {
     render(<App />);
 
     expect(screen.getByRole("article", { name: "תדריך היום" })).toBeInTheDocument();
+    expect(screen.getByText("22.5°C")).toBeInTheDocument();
+    expect(screen.getByText("28°C")).toBeInTheDocument();
+    expect(screen.getByText("18.5°C")).toBeInTheDocument();
     expect(screen.getByText("סיכום בדיקה.")).toBeInTheDocument();
     expect(screen.getByText("טיפ בדיקה.")).toBeInTheDocument();
   });
