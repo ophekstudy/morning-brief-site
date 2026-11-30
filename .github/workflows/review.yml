@@ -14,6 +14,15 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      # anomalyco/opencode/github@latest runs OpenCode V1, which cannot parse
+      # OpenCode V2 config. Hide the V2 config for this review run only; the
+      # repository file remains unchanged.
+      - name: Hide OpenCode V2 config for V1 review action
+        shell: bash
+        run: |
+          if [ -f opencode.jsonc ]; then mv opencode.jsonc opencode.jsonc.v2-ci; fi
+          if [ -f opencode.json ]; then mv opencode.json opencode.json.v2-ci; fi
+
       - uses: anomalyco/opencode/github@latest
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
