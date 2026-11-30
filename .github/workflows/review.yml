@@ -12,17 +12,20 @@ jobs:
       pull-requests: write
       issues: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
-      - uses: anomalyco/opencode/github@latest
+      - uses: dceoy/opencode-action@cda16d479232f0998a3046425dc43747f1c4c66e # v1.1.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           model: opencode/iceman-free
-          use_github_token: true
           prompt: |
             Review this pull request.
 
             Report bugs first, then risks. For each finding, include the file and line.
             If there are no findings, say "no findings".
             Do not change any files.
+          use-github-token: true
+          use-bundled-toolkit: false
