@@ -72,7 +72,7 @@ function formatTemperature(value: number | null): string {
   if (value === null) return "—";
   return `${new Intl.NumberFormat("he-IL", {
     maximumFractionDigits: 1,
-  }).format(value)}°`;
+  }).format(value)}°C`;
 }
 
 type RateChange = {
