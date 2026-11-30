@@ -25,11 +25,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OPENCODE_CONFIG_CONTENT: '{"permissions":[{"action":"websearch","resource":"*","effect":"deny"},{"action":"webfetch","resource":"*","effect":"deny"}]}'
         run: |
           set -euo pipefail
           output_file="$RUNNER_TEMP/opencode-review.md"
           opencode run --standalone --auto --archived --model opencode/iceman-free \
-            "Review this pull request. Report bugs first, then risks. For each finding, include the file and line. If there are no findings, say \"no findings\". Do not change any files." \
+            "Review this pull request using only files in the checked-out repository. Do not use web search or web fetch. Report bugs first, then risks. For each finding, include the file and line. If there are no findings, say \"no findings\". Do not change any files." \
             > "$output_file"
           if ! grep -q '[^[:space:]]' "$output_file"; then
             echo "no findings" > "$output_file"
