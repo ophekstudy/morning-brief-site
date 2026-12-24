@@ -1,5 +1,24 @@
 [
   {
+    "date": "2026-12-24",
+    "weather": {
+      "now": 20.1,
+      "high": 20.3,
+      "low": 14.5
+    },
+    "rates": {
+      "dollar": 3.3086,
+      "euro": 3.5329
+    },
+    "uv_release": {
+      "version": "0.14.0",
+      "date": "2026-12-17"
+    },
+    "failed_parts": [
+      "summary"
+    ]
+  },
+  {
     "date": "2026-12-23",
     "weather": {
       "now": 17.2,
