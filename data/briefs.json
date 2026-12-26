@@ -1,5 +1,24 @@
 [
   {
+    "date": "2026-12-26",
+    "weather": {
+      "now": 16.3,
+      "high": 16.6,
+      "low": 10.9
+    },
+    "rates": {
+      "dollar": 3.3028,
+      "euro": 3.5323
+    },
+    "uv_release": {
+      "version": "0.14.0",
+      "date": "2026-12-17"
+    },
+    "failed_parts": [
+      "summary"
+    ]
+  },
+  {
     "date": "2026-12-25",
     "weather": {
       "now": 21.0,
@@ -552,24 +571,5 @@
     "failed_parts": [
       "rates"
     ]
-  },
-  {
-    "date": "2026-11-26",
-    "weather": {
-      "now": 23.1,
-      "high": 27.4,
-      "low": 18.0
-    },
-    "rates": {
-      "dollar": 3.7198,
-      "euro": 4.0206
-    },
-    "uv_release": {
-      "version": "0.9.20",
-      "date": "2026-11-25"
-    },
-    "summary": "Warm weather continued with stable currency rates. No new uv release was published.",
-    "tip": "Keep water handy if you are out during the afternoon high.",
-    "failed_parts": []
   }
 ]
