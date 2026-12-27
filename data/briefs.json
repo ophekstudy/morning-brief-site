@@ -1,5 +1,24 @@
 [
   {
+    "date": "2026-12-27",
+    "weather": {
+      "now": 16.6,
+      "high": 16.6,
+      "low": 8.9
+    },
+    "rates": {
+      "dollar": 3.3028,
+      "euro": 3.5323
+    },
+    "uv_release": {
+      "version": "0.14.0",
+      "date": "2026-12-17"
+    },
+    "failed_parts": [
+      "summary"
+    ]
+  },
+  {
     "date": "2026-12-26",
     "weather": {
       "now": 16.3,
@@ -551,25 +570,5 @@
       "date": "2026-11-24"
     },
     "failed_parts": []
-  },
-  {
-    "date": "2026-11-27",
-    "weather": {
-      "now": 21.8,
-      "high": 25.0,
-      "low": 16.9
-    },
-    "rates": {
-      "dollar": null,
-      "euro": null
-    },
-    "uv_release": {
-      "version": "0.9.20",
-      "date": "2026-11-25"
-    },
-    "summary": "Temperatures were slightly cooler than the previous day. Exchange rate data was unavailable for this brief.",
-    "failed_parts": [
-      "rates"
-    ]
   }
 ]
